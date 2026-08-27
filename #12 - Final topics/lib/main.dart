@@ -14,7 +14,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   HydratedBloc.storage = await HydratedStorage.build(
-    storageDirectory: await getApplicationDocumentsDirectory(),
+    storageDirectory: HydratedStorageDirectory(
+      (await getApplicationDocumentsDirectory()).path,
+    ),
   );
 
   Bloc.observer = AppBlocObserver();
@@ -30,9 +32,9 @@ class MyApp extends StatelessWidget {
   final Connectivity connectivity;
 
   const MyApp({
-    Key key,
-    @required this.appRouter,
-    @required this.connectivity,
+    Key? key,
+    required this.appRouter,
+    required this.connectivity,
   }) : super(key: key);
 
   @override

@@ -5,13 +5,13 @@ class SettingsState extends Equatable {
   final bool emailNotifications;
 
   SettingsState({
-    @required this.appNotifications,
-    @required this.emailNotifications,
+    required this.appNotifications,
+    required this.emailNotifications,
   });
 
   SettingsState copyWith({
-    bool appNotifications,
-    bool emailNotifications,
+    bool? appNotifications,
+    bool? emailNotifications,
   }) {
     return SettingsState(
       appNotifications: appNotifications ?? this.appNotifications,
@@ -20,7 +20,7 @@ class SettingsState extends Equatable {
   }
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
         emailNotifications,
         appNotifications,
       ];
