@@ -1,5 +1,4 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,7 +14,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   HydratedBloc.storage = await HydratedStorage.build(
-    storageDirectory: await getApplicationDocumentsDirectory(),
+    storageDirectory: HydratedStorageDirectory(
+      (await getApplicationDocumentsDirectory()).path,
+    ),
   );
 
   runApp(MyApp(
@@ -29,9 +30,9 @@ class MyApp extends StatelessWidget {
   final Connectivity connectivity;
 
   const MyApp({
-    Key key,
-    @required this.appRouter,
-    @required this.connectivity,
+    Key? key,
+    required this.appRouter,
+    required this.connectivity,
   }) : super(key: key);
 
   @override

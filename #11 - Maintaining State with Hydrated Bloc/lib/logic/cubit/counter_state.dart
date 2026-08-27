@@ -2,10 +2,10 @@ part of 'counter_cubit.dart';
 
 class CounterState {
   int counterValue;
-  bool wasIncremented;
+  bool? wasIncremented;
 
   CounterState({
-    @required this.counterValue,
+    required this.counterValue,
     this.wasIncremented,
   });
 
@@ -17,8 +17,6 @@ class CounterState {
   }
 
   factory CounterState.fromMap(Map<String, dynamic> map) {
-    if (map == null) return null;
-
     return CounterState(
       counterValue: map['counterValue'],
       wasIncremented: map['wasIncremented'],

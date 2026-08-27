@@ -9,20 +9,20 @@ part 'internet_state.dart';
 
 class InternetCubit extends Cubit<InternetState> {
   final Connectivity connectivity;
-  StreamSubscription connectivityStreamSubscription;
+  StreamSubscription<List<ConnectivityResult>>? connectivityStreamSubscription;
 
-  InternetCubit({@required this.connectivity}) : super(InternetLoading()) {
+  InternetCubit({required this.connectivity}) : super(InternetLoading()) {
     monitorInternetConnection();
   }
 
-  StreamSubscription<ConnectivityResult> monitorInternetConnection() {
+  StreamSubscription<List<ConnectivityResult>> monitorInternetConnection() {
     return connectivityStreamSubscription =
         connectivity.onConnectivityChanged.listen((connectivityResult) {
-      if (connectivityResult == ConnectivityResult.wifi) {
+      if (connectivityResult.contains(ConnectivityResult.wifi)) {
         emitInternetConnected(ConnectionType.Wifi);
-      } else if (connectivityResult == ConnectivityResult.mobile) {
+      } else if (connectivityResult.contains(ConnectivityResult.mobile)) {
         emitInternetConnected(ConnectionType.Mobile);
-      } else if (connectivityResult == ConnectivityResult.none) {
+      } else if (connectivityResult.contains(ConnectivityResult.none)) {
         emitInternetDisconnected();
       }
     });
@@ -35,7 +35,7 @@ class InternetCubit extends Cubit<InternetState> {
 
   @override
   Future<void> close() {
-    connectivityStreamSubscription.cancel();
+    connectivityStreamSubscription?.cancel();
     return super.close();
   }
 }
