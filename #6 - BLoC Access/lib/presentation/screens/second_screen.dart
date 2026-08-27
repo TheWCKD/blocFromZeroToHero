@@ -4,15 +4,15 @@ import 'package:flutter_bloc_concepts/logic/cubit/counter_cubit.dart';
 
 class SecondScreen extends StatefulWidget {
   SecondScreen({
-    Key key,
-    this.title,
-    this.color,
+    Key? key,
+    required this.title,
+    required this.color,
     this.homeScreenKey,
   }) : super(key: key);
 
   final String title;
   final Color color;
-  final GlobalKey<ScaffoldState> homeScreenKey;
+  final GlobalKey<ScaffoldState>? homeScreenKey;
 
   @override
   _SecondScreenState createState() => _SecondScreenState();
@@ -38,17 +38,16 @@ class _SecondScreenState extends State<SecondScreen> {
             BlocConsumer<CounterCubit, CounterState>(
               listener: (context, state) {
                 if (state.wasIncremented == true) {
-                  widget.homeScreenKey.currentState.removeCurrentSnackBar();
-                  secondScreenKey.currentState.showSnackBar(
+                  ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                  ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Incremented!'),
                       duration: Duration(milliseconds: 300),
                     ),
                   );
                 } else if (state.wasIncremented == false) {
-                  widget.homeScreenKey.currentState.removeCurrentSnackBar();
-                  secondScreenKey.currentState.removeCurrentSnackBar();
-                  Scaffold.of(context).showSnackBar(
+                  ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                  ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Decremented!'),
                       duration: Duration(milliseconds: 300),
@@ -60,22 +59,22 @@ class _SecondScreenState extends State<SecondScreen> {
                 if (state.counterValue < 0) {
                   return Text(
                     'BRR, NEGATIVE ' + state.counterValue.toString(),
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   );
                 } else if (state.counterValue % 2 == 0) {
                   return Text(
                     'YAAAY ' + state.counterValue.toString(),
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   );
                 } else if (state.counterValue == 5) {
                   return Text(
                     'HMM, NUMBER 5',
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   );
                 } else
                   return Text(
                     state.counterValue.toString(),
-                    style: Theme.of(context).textTheme.headline4,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   );
               },
             ),
@@ -100,7 +99,7 @@ class _SecondScreenState extends State<SecondScreen> {
                   heroTag: Text('${widget.title} 2nd'),
                   onPressed: () {
                     // BlocProvider.of<CounterCubit>(context).increment();
-                    context.bloc<CounterCubit>().increment();
+                    context.read<CounterCubit>().increment();
                   },
                   tooltip: 'Increment',
                   child: Icon(Icons.add),
