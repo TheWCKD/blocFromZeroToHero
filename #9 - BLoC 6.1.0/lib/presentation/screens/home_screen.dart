@@ -5,7 +5,8 @@ import 'package:flutter_bloc_concepts/logic/cubit/counter_cubit.dart';
 import 'package:flutter_bloc_concepts/logic/cubit/internet_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
-  HomeScreen({Key key, this.title, this.color}) : super(key: key);
+  HomeScreen({Key? key, required this.title, required this.color})
+      : super(key: key);
 
   final String title;
   final Color color;
@@ -34,8 +35,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Wi-Fi',
                     style: Theme.of(internetCubitBuilderContext)
                         .textTheme
-                        .headline3
-                        .copyWith(
+                        .displaySmall
+                        ?.copyWith(
                           color: Colors.green,
                         ),
                   );
@@ -45,8 +46,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Mobile',
                     style: Theme.of(internetCubitBuilderContext)
                         .textTheme
-                        .headline3
-                        .copyWith(
+                        .displaySmall
+                        ?.copyWith(
                           color: Colors.red,
                         ),
                   );
@@ -55,8 +56,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Disconnected',
                     style: Theme.of(internetCubitBuilderContext)
                         .textTheme
-                        .headline3
-                        .copyWith(
+                        .displaySmall
+                        ?.copyWith(
                           color: Colors.grey,
                         ),
                   );
@@ -70,14 +71,14 @@ class _HomeScreenState extends State<HomeScreen> {
             BlocConsumer<CounterCubit, CounterState>(
               listener: (counterCubitListenerContext, state) {
                 if (state.wasIncremented == true) {
-                  Scaffold.of(counterCubitListenerContext).showSnackBar(
+                  ScaffoldMessenger.of(counterCubitListenerContext).showSnackBar(
                     SnackBar(
                       content: Text('Incremented!'),
                       duration: Duration(milliseconds: 300),
                     ),
                   );
                 } else if (state.wasIncremented == false) {
-                  Scaffold.of(counterCubitListenerContext).showSnackBar(
+                  ScaffoldMessenger.of(counterCubitListenerContext).showSnackBar(
                     SnackBar(
                       content: Text('Decremented!'),
                       duration: Duration(milliseconds: 300),
@@ -90,25 +91,25 @@ class _HomeScreenState extends State<HomeScreen> {
                   return Text(
                     'BRR, NEGATIVE ' + state.counterValue.toString(),
                     style:
-                        Theme.of(counterCubiBuilderContext).textTheme.headline4,
+                        Theme.of(counterCubiBuilderContext).textTheme.headlineMedium,
                   );
                 } else if (state.counterValue % 2 == 0) {
                   return Text(
                     'YAAAY ' + state.counterValue.toString(),
                     style:
-                        Theme.of(counterCubiBuilderContext).textTheme.headline4,
+                        Theme.of(counterCubiBuilderContext).textTheme.headlineMedium,
                   );
                 } else if (state.counterValue == 5) {
                   return Text(
                     'HMM, NUMBER 5',
                     style:
-                        Theme.of(counterCubiBuilderContext).textTheme.headline4,
+                        Theme.of(counterCubiBuilderContext).textTheme.headlineMedium,
                   );
                 } else
                   return Text(
                     state.counterValue.toString(),
                     style:
-                        Theme.of(counterCubiBuilderContext).textTheme.headline4,
+                        Theme.of(counterCubiBuilderContext).textTheme.headlineMedium,
                   );
               },
             ),
@@ -126,7 +127,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Counter: ' +
                         counterState.counterValue.toString() +
                         ' Internet: Mobile',
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                   );
                 } else if (internetState is InternetConnected &&
                     internetState.connectionType == ConnectionType.Wifi) {
@@ -134,14 +135,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Counter: ' +
                         counterState.counterValue.toString() +
                         ' Internet: Wifi',
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                   );
                 } else {
                   return Text(
                     'Counter: ' +
                         counterState.counterValue.toString() +
                         ' Internet: Disconnected',
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                   );
                 }
               },
@@ -155,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     .select((CounterCubit cubit) => cubit.state.counterValue);
                 return Text(
                   'Counter: ' + counterValue.toString(),
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 );
               },
             ),
