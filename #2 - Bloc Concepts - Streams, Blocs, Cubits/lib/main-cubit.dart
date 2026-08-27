@@ -10,17 +10,18 @@ class CounterCubit extends Cubit<int> {
 Future<void> main(List<String> args) async {
   final cubit = CounterCubit();
 
-  final streamSubscription = cubit.listen(
-      print); //! this subscribes to the cubit state stream and prints the state values emitted by it
+  final streamSubscription = cubit.stream.listen((event) => print(event)); //! this subscribes to the cubit state stream and prints the state values emitted by it
+  // final streamSubscription = cubit.stream.listen(print); //! this subscribes to the cubit state stream and prints the state values emitted by it
 
   cubit.increment();
   cubit.increment();
   cubit.increment();
   cubit.increment();
 
-  await Future.delayed(Duration
-      .zero); //! we use this to not cancel the subscription immediately down here
+  // await Future.delayed(
+  //   Duration.zero,
+  // ); //! we use this to not cancel the subscription immediately down here
 
   await streamSubscription.cancel();
-  await cubit.close();
+  // await cubit.close();
 }

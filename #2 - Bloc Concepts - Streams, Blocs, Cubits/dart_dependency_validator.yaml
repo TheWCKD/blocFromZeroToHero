@@ -1,0 +1,4 @@
+# The flutter dependency is required by the Flutter tooling for this app's
+# android/ios scaffolding even though lib/ only uses pure-Dart bloc code.
+ignore:
+  - flutter
