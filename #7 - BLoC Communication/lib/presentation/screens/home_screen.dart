@@ -5,7 +5,8 @@ import 'package:flutter_bloc_concepts/logic/cubit/counter_cubit.dart';
 import 'package:flutter_bloc_concepts/logic/cubit/internet_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
-  HomeScreen({Key key, this.title, this.color}) : super(key: key);
+  HomeScreen({Key? key, required this.title, required this.color})
+      : super(key: key);
 
   final String title;
   final Color color;
@@ -21,10 +22,10 @@ class _HomeScreenState extends State<HomeScreen> {
       listener: (context, state) {
         if (state is InternetConnected &&
             state.connectionType == ConnectionType.Wifi) {
-          context.bloc<CounterCubit>().increment();
+          context.read<CounterCubit>().increment();
         } else if (state is InternetConnected &&
             state.connectionType == ConnectionType.Mobile) {
-          context.bloc<CounterCubit>().decrement();
+          context.read<CounterCubit>().decrement();
         }
       },
       child: Scaffold(
@@ -42,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       state.connectionType == ConnectionType.Wifi) {
                     return Text(
                       'Wi-Fi',
-                      style: Theme.of(context).textTheme.headline3.copyWith(
+                      style: Theme.of(context).textTheme.displaySmall!.copyWith(
                             color: Colors.green,
                           ),
                     );
@@ -50,14 +51,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       state.connectionType == ConnectionType.Mobile) {
                     return Text(
                       'Mobile',
-                      style: Theme.of(context).textTheme.headline3.copyWith(
+                      style: Theme.of(context).textTheme.displaySmall!.copyWith(
                             color: Colors.red,
                           ),
                     );
                   } else if (state is InternetDisconnected) {
                     return Text(
                       'Disconnected',
-                      style: Theme.of(context).textTheme.headline3.copyWith(
+                      style: Theme.of(context).textTheme.displaySmall!.copyWith(
                             color: Colors.grey,
                           ),
                     );
@@ -71,14 +72,14 @@ class _HomeScreenState extends State<HomeScreen> {
               BlocConsumer<CounterCubit, CounterState>(
                 listener: (context, state) {
                   if (state.wasIncremented == true) {
-                    Scaffold.of(context).showSnackBar(
+                    ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('Incremented!'),
                         duration: Duration(milliseconds: 300),
                       ),
                     );
                   } else if (state.wasIncremented == false) {
-                    Scaffold.of(context).showSnackBar(
+                    ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('Decremented!'),
                         duration: Duration(milliseconds: 300),
@@ -90,22 +91,22 @@ class _HomeScreenState extends State<HomeScreen> {
                   if (state.counterValue < 0) {
                     return Text(
                       'BRR, NEGATIVE ' + state.counterValue.toString(),
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     );
                   } else if (state.counterValue % 2 == 0) {
                     return Text(
                       'YAAAY ' + state.counterValue.toString(),
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     );
                   } else if (state.counterValue == 5) {
                     return Text(
                       'HMM, NUMBER 5',
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     );
                   } else
                     return Text(
                       state.counterValue.toString(),
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     );
                 },
               ),

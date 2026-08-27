@@ -19,9 +19,9 @@ class MyApp extends StatelessWidget {
   final Connectivity connectivity;
 
   const MyApp({
-    Key key,
-    @required this.appRouter,
-    @required this.connectivity,
+    Key? key,
+    required this.appRouter,
+    required this.connectivity,
   }) : super(key: key);
 
   @override
